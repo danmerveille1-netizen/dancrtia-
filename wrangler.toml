@@ -1,6 +1,8 @@
+
 name = "dancrt-ia"
 compatibility_date = "2026-12-09"
-pages_build_output_dir = "./public"
+pages_build_output_dir = "."
+
 
 # Pour activer la sauvegarde cloud, crée un namespace KV Cloudflare,
 # puis décommente et remplace id par son identifiant réel.
