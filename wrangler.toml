@@ -1,7 +1,8 @@
-
-name = "dancrt-ia"
-compatibility_date = "2026-12-09"
-pages_build_output_dir = "."
+{
+  "name": "dancrt-ia",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
 
 
 # Pour activer la sauvegarde cloud, crée un namespace KV Cloudflare,
