@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>DANCRT IA — AI Story Studio v2</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#272f43;--txt:#f5f6fb;--muted:#9ca6ba;--pink:#ff5d8f;--violet:#9274ff;--green:#64e6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#29204d 0,transparent 38%),var(--bg);color:var(--txt);font:15px Inter,system-ui,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0} .app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:24px 16px;background:#0d101a;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;margin:4px 8px 32px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:19px}.navlabel{color:#667087;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:22px 10px 9px}.nav button{width:100%;text-align:left;color:#b7bfd0;background:transparent;padding:12px;border-radius:11px;margin:2px 0}.nav button.active,.nav button:hover{background:#20243a;color:white}.nav button span{display:inline-block;width:27px}.sidebottom{position:absolute;bottom:20px;left:17px;right:17px}.plan{background:linear-gradient(135deg,#212003f,#171c2c);border:1px solid #383253;padding:14px;border-radius:14px;color:#c5c5da;font-size:12px}.plan b{color:white;display:block;margin-bottom:5px}.main{padding:28px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.crumb{color:var(--muted);font-size:13px}.avatar{width:36px;height:36px;border-radius:50%;background:#282f46;display:grid;place-items:center}.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:26px}.eyebrow{color:#ff8ab0;font-size:11px;letter-spacing:1.8px;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.06;margin:10px 0}.hero p{color:var(--muted);max-width:600px;line-height:1.6}.tag{padding:8px 12px;border:1px solid #36304f;background:#19172a;border-radius:20px;color:#c7baff;font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile,.panel{background:linear-gradient(145deg,#151a29,#101522);border:1px solid var(--line);border-radius:18px;padding:20px}.tile{min-height:190px;position:relative;overflow:hidden}.tile:hover{border-color:#62518c;transform:translateY(-2px);transition:.2s}.tile .emoji{font-size:30px;margin-bottom:16px}.tile h3{margin:0 0 7px;font-size:18px}.tile p{color:var(--muted);font-size:13px;line-height:1.5;max-width:390px}.tile button,.primary{background:linear-gradient(100deg,var(--pink),#a16cff);color:white;padding:11px 16px;border-radius:10px;font-weight:750;margin-top:8px}.secondary{background:#252b3d;color:#e7eaf3;padding:10px 14px;border-radius:10px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted)}.recent{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.recent .panel{padding:14px}.thumb{height:105px;border-radius:12px;background:linear-gradient(135deg,#362349,#b84e7d);display:grid;place-items:center;font-size:40px;margin-bottom:12px}.thumb.t2{background:linear-gradient(135deg,#173e4c,#398e8b)}.thumb.t3{background:linear-gradient(135deg,#47321f,#c28a45)}.page{display:none}.page.show{display:block}.field{display:block;margin:13px 0}.field label{display:block;color:#c9cede;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#0b0f19;border:1px solid #30394e;border-radius:10px;padding:12px;color:white;outline:none}.field textarea{min-height:95px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.output{white-space:pre-wrap;background:#0b0f19;border:1px solid #2b3448;border-radius:12px;padding:16px;color:#dce2f0;line-height:1.6;margin-top:15px;min-height:100px}.character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.character{background:#151b2a;border:1px solid #2a3348;border-radius:14px;padding:13px;text-align:center}.charart{height:90px;border-radius:11px;background:linear-gradient(145deg,#33304d,#192b3c);display:grid;place-items:center;font-size:48px}.character b{display:block;font-size:13px;margin:9px 0 4px}.character small{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #30394e;background:#171d2c;color:#cbd2e2;padding:8px 12px;border-radius:30px}.pill.on{background:#32264c;border-color:#8b6bdb;color:#fff}.studio-preview{aspect-ratio:9/16;max-height:430px;margin:auto;width:min(100%,245px);border-radius:18px;background:radial-gradient(circle at 50% 35%,#5d3c66,#161a2c 60%,#080b12);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px;text-align:center}.studio-preview .big{font-size:90px;margin:auto}.progress{height:7px;background:#272f42;border-radius:10px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet))}.notice{font-size:12px;color:#9ca6ba;line-height:1.5;margin-top:12px}.hide{display:none!important}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:3px 8px 10px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.sidebottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav button span{width:auto;margin-right:5px}.main{padding:20px 14px}.hero{align-items:flex-start}.recent{grid-template-columns:1fr 1fr}.character-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid,.row{grid-template-columns:1fr}.recent{grid-template-columns:1fr}.hero{display:block}.tag{display:inline-block;margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">✦</div>DANCRT <span style="color:#b69aff">IA</span></div>
+ <div class="navlabel">ESPACE CRÉATEUR</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span>⌂</span>Accueil</button>
+  <button data-page="agent"><span>✧</span>Agent IA</button>
+  <button data-page="express"><span>⚡</span>Vidéo express</button>
+  <button data-page="studio"><span>▣</span>Studio</button>
+  <button data-page="production"><span>🎥</span>Production vidéo</button>
+  <button data-page="series"><span>▤</span>Mes séries</button>
+  <button data-page="characters"><span>♟</span>Personnages</button>
+ </nav>
+ <div class="navlabel">BIBLIOTHÈQUE</div>
+ <nav class="nav"><button data-page="projects"><span>▧</span>Mes projets</button></nav>
+ <div class="sidebottom"><div class="plan"><b>✦ DANCRT IA Studio</b>Prototype local · Budget 0 €<br>Durée maximale : 20 minutes</div></div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">DANCRT IA <span style="color:#566078">/</span> <span id="crumb">Accueil</span></div><div id="serverStatus" style="font-size:12px;color:#cbd2e2;padding:7px 10px;border:1px solid #30394e;border-radius:20px">Serveur : vérification…</div><div class="avatar">D</div></div>
+ <section class="page show" id="home">
+  <div class="hero"><div><div class="eyebrow">TON UNIVERS. TES HISTOIRES. TON IA.</div><h1>Transforme tes idées<br>en histoires animées.</h1><p>Imagine une histoire, choisis tes personnages et construis des scènes captivantes pour TikTok, Reels et YouTube Shorts.</p></div><div class="tag">✦ Jusqu'à 20 min par projet</div></div>
+  <div class="grid">
+   <article class="tile"><div class="emoji">🪄</div><h3>Agent IA</h3><p>Décris ton idée en une phrase. Prépare un scénario, des personnages et des scènes.</p><button onclick="go('agent')">Commencer →</button></article>
+   <article class="tile"><div class="emoji">⚡</div><h3>Vidéo express</h3><p>Crée rapidement un concept vertical avec une accroche et un storyboard.</p><button onclick="go('express')">Créer une vidéo →</button></article>
+   <article class="tile"><div class="emoji">🎬</div><h3>Studio créatif</h3><p>Organise chaque scène, son dialogue, son personnage et sa durée.</p><button onclick="go('studio')">Ouvrir le studio →</button></article>
+   <article class="tile"><div class="emoji">🍓</div><h3>Personnages 3D</h3><p>Explore une collection de plus de 500 personnages hybrides mi-humains, mi-fruits.</p><button onclick="go('characters')">Explorer la bibliothèque →</button></article>
+  </div>
+  <div class="sectionhead"><h2>Projets récents</h2><span class="muted" style="font-size:12px">Exemples de démonstration</span></div>
+  <div class="recent"><div class="panel"><div class="thumb">🍓</div><b>Le secret de Fraise</b><p class="muted">Drame · 5 scènes</p></div><div class="panel"><div class="thumb t2">🍍</div><b>La revanche d'Ananas</b><p class="muted">Action · 8 scènes</p></div><div class="panel"><div class="thumb t3">🍒</div><b>La famille Cerise</b><p class="muted">Série · Épisode 1</p></div></div>
+ </section>
+ <section class="page" id="agent"><div class="eyebrow">AGENT CRÉATIF</div><h1>Que veux-tu raconter ?</h1><p class="muted">Décris ton idée. Le prototype prépare une structure de scénario à partir de tes choix.</p>
+  <div class="panel"><div class="field"><label>Ton idée d'histoire</label><textarea id="idea" placeholder="Ex. Une fraise pauvre découvre que son meilleur ami ananas lui cache un secret..."></textarea></div><div class="row"><div class="field"><label>Genre</label><select id="genre"><option>Drame et émotion</option><option>Action et aventure</option><option>Comédie</option><option>Suspense et mystère</option><option>Romance</option></select></div><div class="field"><label>Style visuel</label><select id="visual"><option>3D cinématographique</option><option>Anime</option><option>Pâte à modeler</option><option>Réaliste</option></select></div></div><div class="row"><div class="field"><label>Langue</label><select id="lang"><option>Français</option><option>English</option></select></div><div class="field"><label>Durée (maximum 20 minutes)</label><select id="duration"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="20">20 minutes</option></select></div></div><button class="primary" onclick="makeStory()">✦ Préparer mon histoire</button><div id="storyout" class="output">Ton scénario apparaîtra ici.</div><button class="secondary" onclick="copy('storyout')">Copier le scénario</button></div>
+ </section>
+ <section class="page" id="express"><div class="eyebrow">CRÉATION RAPIDE</div><h1>Vidéo express</h1><p class="muted">Prépare une idée de vidéo verticale en quelques étapes.</p><div class="panel"><div class="field"><label>Sujet</label><input id="quickidea" placeholder="Une dispute entre deux fruits..."></div><div class="row"><div class="field"><label>Plateforme</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select></div><div class="field"><label>Ambiance</label><select id="mood"><option>Drama intense</option><option>Comique</option><option>Mystérieuse</option><option>Inspirante</option></select></div></div><button class="primary" onclick="quickStory()">Générer le concept</button><div id="quickout" class="output">Ton concept apparaîtra ici.</div></div></section>
+ <section class="page" id="studio"><div class="eyebrow">STUDIO DE PRODUCTION</div><h1>Construis ta vidéo scène par scène</h1><div class="row"><div class="panel"><div class="studio-preview"><div>APERÇU · 9:16</div><div class="big" id="previewEmoji">🍓</div><b id="previewText">Ton histoire commence ici</b><small>DANCRT IA</small></div><p class="notice">Aperçu graphique du storyboard. Ce n'est pas encore un rendu vidéo animé.</p></div><div class="panel"><h3>Paramètres de la scène</h3><div class="field"><label>Personnage</label><select id="scenechar" onchange="updatePreview()"><option>Fraise héroïne 🍓</option><option>Ananas courageux 🍍</option><option>Roi Mangue 🥭</option><option>Cerise mystérieuse 🍒</option><option>Banane comique 🍌</option></select></div><div class="field"><label>Action / dialogue</label><textarea id="scenetext" oninput="updatePreview()" placeholder="Décris ce qui se passe dans la scène..."></textarea></div><div class="field"><label>Durée de la scène (secondes)</label><input id="scenedur" type="number" min="1" max="1200" value="8"></div><button class="primary" onclick="addScene()">＋ Ajouter la scène</button><div id="scenelist" class="output">Aucune scène ajoutée.</div><button class="secondary" onclick="downloadScenes()">Télécharger le storyboard (.txt)</button></div></div></section>
+
+ <section class="page" id="production">
+  <div class="eyebrow">MOTEUR DE RENDU LOCAL</div><h1>Production vidéo animée</h1>
+  <p class="muted">Assemble tes scènes en une vidéo verticale animée, avec narration vocale du navigateur et musique facultative.</p>
+  <div class="row">
+   <div class="panel">
+    <h3>1. Préparer le rendu</h3>
+    <div class="field"><label>Importer un storyboard (.txt) — facultatif</label><input id="storyImport" type="file" accept=".txt,text/plain"></div>
+    <div class="field"><label>Texte de narration / dialogue</label><textarea id="voiceText" placeholder="Écris ici le texte que le narrateur doit prononcer."></textarea></div>
+    <div class="row">
+     <div class="field"><label>Voix</label><select id="voiceSelect"><option value="">Voix par défaut du téléphone</option></select></div>
+     <div class="field"><label>Vitesse de parole</label><select id="voiceRate"><option value="0.85">Lente</option><option value="1" selected>Normale</option><option value="1.15">Rapide</option></select></div>
+    </div>
+    <div class="field"><label>Musique de fond (fichier audio personnel)</label><input id="musicFile" type="file" accept="audio/*"></div>
+    <div class="field"><label>Style de mouvement</label><select id="motionStyle"><option value="cinema">Cinématique</option><option value="bounce">Dynamique / rebond</option><option value="action">Action / combat stylisé</option></select></div>
+    <div class="field"><label>Durée totale du rendu (secondes, maximum 1200)</label><input id="renderDuration" type="number" min="5" max="1200" value="30"></div>
+    <div class="toolbar"><button class="primary" id="renderStart" onclick="startRender()">▶ Créer la vidéo</button><button class="secondary" onclick="previewRender()">Aperçu</button><button class="secondary" onclick="stopRender()">Arrêter</button></div>
+    <div class="progress" style="margin-top:16px"><div id="renderProgress"></div></div>
+    <div class="notice" id="renderStatus" role="status">Prêt. Ajoute tes scènes dans le Studio ou importe un storyboard.</div>
+    <a id="renderDownload" class="primary hide" style="display:inline-block;text-decoration:none" download="dancrt-video.webm">Télécharger la vidéo WebM</a>
+   </div>
+   <div class="panel">
+    <h3>2. Aperçu vidéo vertical</h3>
+    <canvas id="videoCanvas" width="720" height="1280" style="width:100%;max-width:310px;display:block;margin:auto;border-radius:14px;background:#111827"></canvas>
+    <p class="notice">Le moteur dessine des personnages stylisés, des mouvements et des transitions sur le téléphone. L'export est en WebM si ton navigateur le prend en charge.</p>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+   <h3>Connecter un moteur IA externe</h3>
+   <p class="notice">Pour générer de vraies images/vidéos 3D par IA, connecte un fournisseur depuis un backend sécurisé. Ne colle jamais une clé API secrète dans cette page publique.</p>
+   <div class="field"><label>Adresse de ton API sécurisée (facultatif)</label><input id="aiEndpoint" placeholder="https://ton-worker.example.com/api/video"></div>
+   <button class="secondary" onclick="saveEndpoint()">Enregistrer l'adresse sur cet appareil</button>
+   <p class="notice" id="endpointStatus">Aucun moteur IA externe connecté.</p>
+  </div>
+ </section>
+
+ <section class="page" id="series"><div class="eyebrow">UNIVERS RÉCURRENTS</div><h1>Mes séries</h1><p class="muted">Garde les mêmes personnages et développe ton histoire épisode après épisode.</p><div class="panel"><div class="field"><label>Nom de la série</label><input id="seriesname" placeholder="La famille des fruits"></div><div class="field"><label>Résumé de la série</label><textarea id="seriesdesc" placeholder="Une famille de fruits vit des aventures..."></textarea></div><button class="primary" onclick="saveSeries()">Créer ma série</button><div id="seriesout" class="output">Aucune série enregistrée.</div></div></section>
+ <section class="page" id="characters"><div class="eyebrow">BIBLIOTHÈQUE PERSONNAGES</div><h1>Choisis ton casting</h1><p class="muted">Une collection générée à partir de fruits, de rôles et de styles. Plus de 500 combinaisons à parcourir.</p><div class="toolbar" id="filters"><button class="pill on" onclick="filterChars('Tous',this)">Tous</button><button class="pill" onclick="filterChars('Fruits',this)">Fruits</button><button class="pill" onclick="filterChars('Héros',this)">Héros</button><button class="pill" onclick="filterChars('Antagonistes',this)">Antagonistes</button></div><div class="character-grid" id="chargrid" style="margin-top:16px"></div><div style="text-align:center;margin:18px"><button class="secondary" onclick="moreChars()">Charger plus de personnages</button></div></section>
+ <section class="page" id="projects"><div class="eyebrow">BIBLIOTHÈQUE</div><h1>Mes projets</h1><div class="panel"><p>Les storyboards créés dans cette démonstration peuvent être téléchargés. Le stockage cloud et les comptes utilisateurs nécessitent un serveur.</p><button class="primary" onclick="go('agent')">Créer un projet</button></div></section>
+ <footer class="notice" style="margin:34px 0 10px">DANCRT IA v2 · Animation locale et export WebM disponibles. La génération d’images/vidéos 3D par IA nécessite encore un fournisseur externe.</footer>
+</main></div>
+<script>
+const pages={home:'Accueil',agent:'Agent IA',express:'Vidéo express',studio:'Studio',production:'Production vidéo',series:'Mes séries',characters:'Personnages',projects:'Mes projets'};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=pages[id];window.scrollTo(0,0)}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+const banks={
+'Drame et émotion':{open:['Personne ne savait ce que cachait son sourire.','Ce jour-là, un secret allait bouleverser toute sa famille.'],conflict:['Son meilleur ami lui avait menti depuis le début.','Tout le village semblait connaître la vérité sauf elle.'],turn:['Mais une lettre oubliée révéla un lien inattendu.','La personne qu’elle accusait était en réalité son protecteur.'],end:['Elle décida de pardonner, mais plus jamais de faire confiance aveuglément.']},
+'Action et aventure':{open:['Une alarme retentit au milieu de la nuit.','Il n’avait que quelques minutes pour sauver son royaume.'],conflict:['Un ennemi surgit derrière les portes du palais.','Son allié disparut avec la carte secrète.'],turn:['Il découvrit que le véritable danger venait de l’intérieur.','Un ancien rival revint pour lui prêter main-forte.'],end:['Au lever du soleil, le royaume était enfin libre.']},
+'Comédie':{open:['Tout allait parfaitement bien… jusqu’à cette catastrophe.','Il voulait impressionner tout le monde, mais rien ne se passa comme prévu.'],conflict:['Son plan échoua de la manière la plus ridicule.','Même son meilleur ami n’arrivait plus à garder son sérieux.'],turn:['La catastrophe devint finalement la meilleure idée de la journée.'],end:['Depuis ce jour, personne ne lui confia plus jamais les décorations.']},
+'Suspense et mystère':{open:['À minuit, quelqu’un frappa trois fois à la porte.','Un message anonyme annonçait un secret impossible.'],conflict:['Chaque indice contredisait le précédent.','Une silhouette observait la maison depuis la forêt.'],turn:['Le journal caché contenait son propre nom.'],end:['La vérité venait seulement d’ouvrir une nouvelle question.']},
+'Romance':{open:['Ils se croisaient chaque jour sans jamais se parler.','Une rencontre inattendue changea leurs habitudes.'],conflict:['Un malentendu les sépara au pire moment.','Chacun croyait que l’autre avait déjà tourné la page.'],turn:['Une ancienne promesse leur rappela pourquoi ils s’étaient rapprochés.'],end:['Ils choisirent de recommencer, cette fois sans secrets.']}
+};
+function makeStory(){let idea=document.getElementById('idea').value.trim();if(!idea){alert('Écris ton idée avant de continuer.');return}let g=document.getElementById('genre').value,d=+document.getElementById('duration').value,b=banks[g],n=Math.max(4,Math.ceil(d*2));let scenes=[];for(let i=0;i<n;i++){let type=i===0?'open':i===n-1?'end':i===Math.floor(n*.65)?'turn':'conflict';let arr=b[type];scenes.push('SCÈNE '+(i+1)+' — '+['Plan large','Gros plan','Plan dynamique','Plan émotion'][i%4]+'\nAction : '+arr[i%arr.length]+'\nIdée visuelle : '+idea+'\nDialogue : « Nous devons découvrir ce qui se passe ! »')}document.getElementById('storyout').textContent='TITRE : '+idea+'\nGENRE : '+g+'\nSTYLE : '+document.getElementById('visual').value+'\nDURÉE CIBLE : '+d+' minute(s)\n\nACCROCHE : « Tu ne vas jamais croire ce qui s’est passé… »\n\n'+scenes.join('\n\n')+'\n\nFIN — À suivre dans le prochain épisode.'}
+function quickStory(){let s=document.getElementById('quickidea').value.trim();if(!s){alert('Ajoute un sujet.');return}document.getElementById('quickout').textContent='PLATEFORME : '+document.getElementById('platform').value+'\nAMBIANCE : '+document.getElementById('mood').value+'\nFORMAT : Vertical 9:16\n\nACCROCHE : « Tout a commencé par un simple secret… »\nIDÉE : '+s+'\n\nSCÈNE 1 : Présentation du personnage et du problème.\nSCÈNE 2 : Un événement inattendu change la situation.\nSCÈNE 3 : Le personnage fait un choix difficile.\nSCÈNE 4 : Révélation finale et ouverture vers la suite.\n\nSous-titres suggérés : grands caractères, contraste élevé.'}
+function copy(id){let t=document.getElementById(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('Copié !')).catch(()=>alert('Sélectionne le texte pour le copier.'))}
+let scenes=[];function updatePreview(){let c=document.getElementById('scenechar').value;document.getElementById('previewEmoji').textContent=c.match(/🍓|🍍|🥭|🍒|🍌/)[0];document.getElementById('previewText').textContent=document.getElementById('scenetext').value||'Ton histoire commence ici'}
+function addScene(){let t=document.getElementById('scenetext').value.trim(),d=+document.getElementById('scenedur').value;if(!t||d<1||d>1200){alert('Ajoute une action et une durée valide.');return}let total=scenes.reduce((a,x)=>a+x.d,0)+d;if(total>1200){alert('La durée totale ne peut pas dépasser 20 minutes.');return}scenes.push({c:document.getElementById('scenechar').value,t,d});document.getElementById('scenelist').textContent=scenes.map((s,i)=>'Scène '+(i+1)+' · '+s.d+' s · '+s.c+'\n'+s.t).join('\n\n')+'\n\nDurée totale : '+total+' / 1200 secondes';document.getElementById('scenetext').value=''}
+function downloadScenes(){let text=scenes.map((s,i)=>'SCÈNE '+(i+1)+' ('+s.d+' s) — '+s.c+'\n'+s.t).join('\n\n');if(!text){alert('Ajoute d’abord une scène.');return}download('dancrt-storyboard.txt',text)}
+function download(name,txt){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function saveSeries(){let n=document.getElementById('seriesname').value.trim(),d=document.getElementById('seriesdesc').value.trim();if(!n){alert('Donne un nom à ta série.');return}document.getElementById('seriesout').textContent='SÉRIE : '+n+'\n\n'+d+'\n\nÉpisode 1 : à préparer dans Agent IA.'}
+const fruits=[['Fraise','🍓'],['Ananas','🍍'],['Cerise','🍒'],['Banane','🍌'],['Mangue','🥭'],['Orange','🍊'],['Pomme','🍎'],['Raisin','🍇'],['Pastèque','🍉'],['Citron','🍋'],['Noix de coco','🥥'],['Kiwi','🥝'],['Pêche','🍑'],['Poire','🍐'],['Avocat','🥑'],['Myrtille','🫐'],['Melon','🍈'],['Tomate','🍅'],['Maïs','🌽'],['Piment','🌶️']];
+const roles=['Héros','Antagoniste','Princesse','Roi','Guerrier','Détective','Médecin','Espion','Comédien','Gardien'];
+let charCount=0,charFilter='Tous';
+function drawChars(){let grid=document.getElementById('chargrid');grid.innerHTML='';let shown=0;for(let i=0;i<600&&shown<24;i++){let f=fruits[i%fruits.length],r=roles[Math.floor(i/fruits.length)%roles.length];if(charFilter==='Fruits'&&i%2!==0)continue;if(charFilter==='Héros'&&r!=='Héros'&&r!=='Guerrier'&&r!=='Gardien')continue;if(charFilter==='Antagonistes'&&r!=='Antagoniste'&&r!=='Espion')continue;let card=document.createElement('div');card.className='character';card.innerHTML='<div class="charart">'+f[1]+'</div><b>'+r+' '+f[0]+'</b><small>Personnage #'+(i+1)+'</small><br><button class="pill" style="margin-top:9px" onclick="pickChar(\''+f[0]+' '+r+'\',\''+f[1]+'\')">Sélectionner</button>';grid.appendChild(card);shown++}}
+function filterChars(f,b){charFilter=f;document.querySelectorAll('#filters .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawChars()}
+function moreChars(){alert('La bibliothèque contient 600 combinaisons de démonstration. Les fiches sont générées automatiquement dans cette version.')}
+function pickChar(n,e){document.getElementById('scenechar').innerHTML+='<option>'+n+' '+e+'</option>';alert(n+' ajouté à la liste du Studio.')}
+drawChars();
+
+// DANCRT IA v2 — moteur local d'animation et export WebM
+let renderRAF=null, renderRecorder=null, renderParts=[], renderAudio=null, renderAudioURL=null, renderStream=null, renderStarted=0, renderSeconds=30, renderScenes=[];
+const fruitFaces=[['Fraise','🍓'],['Ananas','🍍'],['Mangue','🥭'],['Cerise','🍒'],['Banane','🍌'],['Orange','🍊'],['Pomme','🍎'],['Kiwi','🥝']];
+function collectRenderScenes(){
+  if(scenes && scenes.length) return scenes.map((s,i)=>({text:s.t,character:s.c||'Fraise héroïne 🍓',emoji:(s.c||'🍓').match(/🍓|🍍|🥭|🍒|🍌|🍊|🍎|🥝/)?.[0]||'🍓',duration:s.d||8}));
+  let story=(document.getElementById('storyout')?.textContent||'').trim();
+  if(story && story!=='Ton scénario apparaîtra ici.'){
+    let chunks=story.split(/SCÈNE\s+\d+/i).map(x=>x.trim()).filter(Boolean);
+    if(chunks.length) return chunks.map((t,i)=>({text:t.slice(0,240),character:'Fraise héroïne 🍓',emoji:fruitFaces[i%fruitFaces.length][1],duration:8}));
+  }
+  let narration=document.getElementById('voiceText')?.value.trim()||'';
+  let seed=narration||'Une aventure commence dans le royaume des fruits. Un secret bouleverse la paix. Le héros doit affronter son rival et sauver ses amis.';
+  let bits=seed.split(/(?<=[.!?])\s+/).filter(Boolean);
+  return (bits.length?bits:[seed]).slice(0,20).map((t,i)=>({text:t,character:'Héros fruit',emoji:fruitFaces[i%fruitFaces.length][1],duration:8}));
+}
+function canvasDraw(seconds, duration, sceneIndex){
+  const c=document.getElementById('videoCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+  const list=renderScenes.length?renderScenes:collectRenderScenes();
+  const idx=Math.min(list.length-1,sceneIndex??Math.floor(seconds/(duration/Math.max(1,list.length))));
+  const sc=list[Math.max(0,idx)]||{text:'Une histoire commence…',emoji:'🍓'};
+  const local=(seconds/(duration/Math.max(1,list.length)))%1;
+  const style=document.getElementById('motionStyle')?.value||'cinema';
+  const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,['#251c45','#123c4a','#4b2639'][idx%3]);bg.addColorStop(1,'#080c18');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  // Atmosphere / floating particles
+  for(let i=0;i<34;i++){let x=(i*137+seconds*19)%w,y=(i*239+seconds*31)%h;ctx.fillStyle='rgba(255,255,255,.13)';ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='rgba(255,255,255,.68)';ctx.font='bold 25px system-ui';ctx.textAlign='center';ctx.fillText('DANCRT IA  •  HISTOIRE ANIMÉE',w/2,74);
+  let bounce=style==='bounce'?Math.sin(seconds*7)*30:style==='action'?Math.sin(seconds*13)*22:Math.sin(seconds*2)*9;
+  let x=w/2+Math.sin(seconds*(style==='action'?4:1.2))*105, y=530+bounce;
+  // Character body, face, arms and legs: stylized 2D cartoon
+  ctx.save();ctx.translate(x,y);ctx.rotate(style==='action'?Math.sin(seconds*8)*.12:Math.sin(seconds*1.5)*.025);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,195,118,24,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#f3c5a2';ctx.beginPath();ctx.roundRect(-65,42,130,150,45);ctx.fill();
+  ctx.fillStyle='#e85b82';ctx.beginPath();ctx.roundRect(-84,-75,168,160,70);ctx.fill();
+  ctx.font='125px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(sc.emoji||'🍓',0,-7);
+  ctx.strokeStyle='#f3c5a2';ctx.lineWidth=23;ctx.lineCap='round';
+  let swing=Math.sin(seconds*7)*45;
+  ctx.beginPath();ctx.moveTo(-56,85);ctx.lineTo(-115,130+swing);ctx.moveTo(56,85);ctx.lineTo(115,130-swing);ctx.stroke();
+  ctx.strokeStyle='#d6d9e5';ctx.lineWidth=24;ctx.beginPath();ctx.moveTo(-34,180);ctx.lineTo(-48,245);ctx.moveTo(34,180);ctx.lineTo(48,245);ctx.stroke();
+  ctx.restore();
+  // Scene title card
+  ctx.fillStyle='rgba(8,11,22,.78)';ctx.beginPath();ctx.roundRect(42,850,w-84,250,28);ctx.fill();
+  ctx.fillStyle='#ff9fbd';ctx.font='bold 25px system-ui';ctx.fillText('SCÈNE '+(idx+1),w/2,900);
+  ctx.fillStyle='white';ctx.font='bold 34px system-ui';
+  const words=(sc.text||'Une nouvelle aventure').replace(/\s+/g,' ').split(' ');let lines=[],line='';
+  for(const word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>w-120){lines.push(line);line=word}else line=test}if(line)lines.push(line);
+  lines.slice(0,4).forEach((l,i)=>ctx.fillText(l,w/2,960+i*44));
+  ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='22px system-ui';ctx.fillText('Épisode original • DANCRT IA',w/2,1190);
+}
+function previewRender(){renderScenes=collectRenderScenes();canvasDraw(1,Math.max(5,+document.getElementById('renderDuration').value||30),0);document.getElementById('renderStatus').textContent='Aperçu affiché. Lance « Créer la vidéo » pour enregistrer.'}
+function startRender(){
+  const status=document.getElementById('renderStatus'),btn=document.getElementById('renderStart'),canvas=document.getElementById('videoCanvas');
+  if(!window.MediaRecorder||!canvas.captureStream){status.textContent='Ton navigateur ne prend pas en charge l’export vidéo. Essaie Chrome récent.';return}
+  renderSeconds=Math.max(5,Math.min(1200,+document.getElementById('renderDuration').value||30));
+  renderScenes=collectRenderScenes();renderParts=[];document.getElementById('renderDownload').classList.add('hide');btn.disabled=true;
+  renderStream=canvas.captureStream(25);let audioFile=document.getElementById('musicFile').files[0];
+  if(audioFile){
+    try{renderAudioURL=URL.createObjectURL(audioFile);renderAudio=new Audio(renderAudioURL);renderAudio.loop=true;renderAudio.volume=.25;renderAudio.play().catch(()=>{});}catch(e){}
+  }
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  try{
+    renderRecorder=new MediaRecorder(renderStream,mime?{mimeType:mime}:{});renderRecorder.ondataavailable=e=>{if(e.data.size)renderParts.push(e.data)};
+    renderRecorder.onstop=()=>{
+      const blob=new Blob(renderParts,{type:renderRecorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.getElementById('renderDownload');
+      a.href=url;a.classList.remove('hide');a.textContent='⬇ Télécharger la vidéo ('+(blob.size/1048576).toFixed(1)+' Mo)';
+      status.textContent='Vidéo terminée. Télécharge le fichier WebM.';btn.disabled=false;
+      if(renderAudio){renderAudio.pause();renderAudio=null}if(renderAudioURL){URL.revokeObjectURL(renderAudioURL);renderAudioURL=null}
+      if(renderStream)renderStream.getTracks().forEach(t=>t.stop());
+    };
+    renderRecorder.start(250);renderStarted=performance.now();
+    function frame(now){if(!renderRecorder||renderRecorder.state!=='recording')return;let elapsed=(now-renderStarted)/1000,p=Math.min(1,elapsed/renderSeconds);canvasDraw(elapsed,renderSeconds);document.getElementById('renderProgress').style.width=(p*100)+'%';status.textContent='Rendu local : '+Math.round(p*100)+'%';if(p<1)renderRAF=requestAnimationFrame(frame);else renderRecorder.stop()}
+    renderRAF=requestAnimationFrame(frame);
+    const narration=document.getElementById('voiceText').value.trim();
+    if(narration&&'speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(narration);let voice=document.getElementById('voiceSelect').value;let voices=speechSynthesis.getVoices();if(voice){let v=voices.find(x=>x.name===voice);if(v)u.voice=v}u.rate=+document.getElementById('voiceRate').value||1;speechSynthesis.speak(u)}
+  }catch(e){status.textContent='Erreur de rendu : '+e.message;btn.disabled=false}
+}
+function stopRender(){if(renderRAF)cancelAnimationFrame(renderRAF);if(renderRecorder&&renderRecorder.state==='recording')renderRecorder.stop();if(renderAudio){renderAudio.pause();renderAudio=null}if('speechSynthesis'in window)speechSynthesis.cancel();document.getElementById('renderStart').disabled=false;document.getElementById('renderStatus').textContent='Rendu arrêté.'}
+function fillVoices(){let s=document.getElementById('voiceSelect');if(!s||!('speechSynthesis'in window))return;let old=s.value;s.innerHTML='<option value="">Voix par défaut du téléphone</option>';speechSynthesis.getVoices().forEach(v=>{let o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});s.value=old}
+if('speechSynthesis'in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
+document.getElementById('storyImport')?.addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;let t=await f.text();document.getElementById('voiceText').value=t;renderScenes=t.split(/SCÈNE\s+\d+/i).filter(x=>x.trim()).map((x,i)=>({text:x.trim().slice(0,220),emoji:fruitFaces[i%fruitFaces.length][1],duration:8}));document.getElementById('renderStatus').textContent='Storyboard importé : '+renderScenes.length+' parties détectées.'});
+function saveEndpoint(){let v=document.getElementById('aiEndpoint').value.trim();if(v&&!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/.*)?$/i.test(v)){alert('Utilise une adresse HTTPS valide.');return}try{localStorage.setItem('dancrt_ai_endpoint',v);document.getElementById('endpointStatus').textContent=v?'Adresse enregistrée sur cet appareil. Le fournisseur doit encore être configuré côté serveur.':'Aucune adresse externe enregistrée.'}catch(e){document.getElementById('endpointStatus').textContent='Stockage local indisponible.'}}
+try{let ep=localStorage.getItem('dancrt_ai_endpoint');if(ep){document.getElementById('aiEndpoint').value=ep;document.getElementById('endpointStatus').textContent='Adresse chargée. Connexion non vérifiée.'}}catch(e){}
+
+</script>
+<script>
+(async function checkDancrtServer(){
+  const el=document.getElementById('serverStatus');
+  if(!el) return;
+  try{
+    const r=await fetch('/api/health',{headers:{'accept':'application/json'}});
+    const d=await r.json();
+    if(r.ok && d.status==='ok'){
+      el.textContent='Serveur : connecté · v'+(d.version||'1.0.0');
+      el.style.borderColor='#247a59';
+    }else{
+      el.textContent='Serveur : réponse inattendue';
+    }
+  }catch(e){
+    el.textContent='Serveur : non connecté (déploiement requis)';
+  }
+})();
+</script>
+
+</body></html>
