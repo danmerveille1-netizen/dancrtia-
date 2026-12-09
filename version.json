@@ -1,0 +1,7 @@
+{
+  "name": "DANCRT IA",
+  "version": "3.0.0",
+  "durationLimitSeconds": 1200,
+  "deployment": "Cloudflare Pages",
+  "releaseChannel": "production"
+}
